@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С Новым Годом!</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- ЭКРАН 1 -->
+        <section class="screen screen-1 active" id="screen-1">
+            <div class="card card-tilt" id="card-1">
+                <h1 class="title">Спасибо<br>за этот год</h1>
+                <p class="subtitle">у меня для тебя кое-что есть...</p>
+                <button class="btn-next" id="btn-next">Дальше →</button>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2 -->
+        <section class="screen screen-2" id="screen-2">
+            <div class="letter" id="letter-card">
+                <div class="letter-card">
+
+                    <div class="collage">
+                        <img src="img/5.png" alt="" class="photo photo-1" data-full="img/5.png" onerror="this.style.display='none'">
+                        <img src="img/6.png" alt="" class="photo photo-2" data-full="img/6.png" onerror="this.style.display='none'">
+                        <img src="img/7.png" alt="" class="photo photo-3" data-full="img/7.png" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="letter-text">
+                        <p>Благодаря тебе я научился радоваться мелочам и по-настоящему ждать кого-то. Многие слова начали иметь значение: как переживаю, жду, напиши как сможешь, скучаю.</p>
+
+                        <p>Каждый раз, когда мы проводим время вместе, я ебануто счастлив — чтобы мы ни делали: смеялись, сплетничали или хуесосили твоего бывшего.</p>
+
+                        <p>Мне безумно нравится общение с тобой: то, что мы слушаем друг друга, поддерживаем, и если что-то у кого-то из нас происходит — решаем это вместе или просто поддерживаем.</p>
+
+                        <p>Ты знаешь, так резко появилась, но наполнила жизнь такими красками, которые я никогда не видел. Мне нравится, что у нас есть приколы, за которые шарим только мы — по типу Гриши или брукхвена.</p>
+
+                        <p>Единственное, пожалуй, желание на 2027 год — чтобы мы всегда общались и не ссорились, а если ссорились — сразу же мирились. Я хочу чаще слышать твой голос, смех, радость. Я всегда хочу быть рядом с тобой, чтоб не было.</p>
+
+                        <p class="letter-sign">Хоть это только начало подарка. С Новым годом &lt;3</p>
+                    </div>
+
+                    <div class="letter-footer">
+                        <p class="question">забрать подарок?</p>
+                        <div class="answers">
+                            <button class="btn-answer" id="btn-yes">да</button>
+                            <button class="btn-answer btn-answer-alt" id="btn-ofcourse">конечно</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3 — КНИГА -->
+        <section class="screen screen-3" id="screen-3">
+            <div class="book-stage">
+
+                <!-- Обложка -->
+                <div class="cover" id="cover">
+                    <div class="cover-inner">
+                        <div class="cover-title">Я целую тебя</div>
+                        <div class="cover-sub">листай →</div>
+                    </div>
+                </div>
+
+                <!-- Разворот -->
+                <div class="book" id="book"></div>
+
+                <div class="book-dots" id="book-dots"></div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 4 — ФИНАЛ -->
+        <section class="screen screen-4" id="screen-4">
+            <div class="final-card">
+                <div class="final-decor" id="final-decor"></div>
+                <div class="final-heart-big">♥</div>
+                <h2 class="final-title">с новым годом лиечка</h2>
+                <p class="final-text">спасибо за такой чудесный год</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Кнопка музыки -->
+    <button class="music-btn" id="music-btn" aria-label="Включить музыку">
+        <span class="music-icon" id="music-icon">♪</span>
+        <span class="music-label" id="music-label">включить музыку</span>
+    </button>
+
+    <!-- Аудио -->
+    <audio id="bg-music" src="audio/music.mp3" loop preload="auto"></audio>
+
+    <!-- Лайтбокс -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">×</button>
+        <img src="" alt="" class="lightbox-img" id="lightbox-img">
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

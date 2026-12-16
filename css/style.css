@@ -1,0 +1,841 @@
+/* ================= СБРОС ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: #fff7f9;
+    color: #4a3a52;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* ================= ЭКРАНЫ ================= */
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================= ФОНЫ ================= */
+.screen-1,
+.screen-2,
+.screen-3,
+.screen-4 {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255, 214, 224, 0.9), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(214, 224, 255, 0.9), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(255, 240, 220, 0.95), transparent 55%),
+        linear-gradient(160deg, #fff7f9 0%, #ffeef5 45%, #eef1ff 100%);
+}
+
+/* ================= КНОПКА МУЗЫКИ ================= */
+.music-btn {
+    position: fixed;
+    right: 14px;
+    bottom: 18px;
+    z-index: 50000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: linear-gradient(135deg, rgba(255, 155, 184, 0.95), rgba(183, 156, 255, 0.95));
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 155, 184, 0.45), 0 3px 8px rgba(183, 156, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.music-btn:active {
+    transform: scale(0.93);
+}
+
+.music-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.music-icon {
+    font-size: 18px;
+    line-height: 1;
+    display: inline-block;
+}
+
+.music-btn.playing .music-icon {
+    animation: spinNote 1.6s linear infinite;
+}
+
+.music-btn.playing {
+    background: linear-gradient(135deg, rgba(183, 156, 255, 0.95), rgba(255, 155, 184, 0.95));
+}
+
+@keyframes spinNote {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ================= ЭКРАН 1 ================= */
+.card {
+    width: 100%;
+    max-width: 360px;
+    padding: 38px 26px 34px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.78), rgba(255,255,255,0.48));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255,255,255,0.85);
+    box-shadow:
+        0 24px 50px rgba(190, 160, 200, 0.28),
+        0 4px 12px rgba(190, 160, 200, 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+}
+
+.card.fly-away {
+    animation: flyAway 0.55s cubic-bezier(0.5, -0.2, 0.7, 1) forwards;
+}
+
+@keyframes flyAway {
+    0% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+    100% { opacity: 0; transform: translateY(-120vh) scale(0.8) rotateX(25deg); }
+}
+
+.title {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(44px, 14vw, 58px);
+    line-height: 1.05;
+    margin-bottom: 14px;
+    color: #6b4f7a;
+    text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
+}
+
+.subtitle {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #9a86a8;
+    margin-bottom: 32px;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+.btn-next {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 46px;
+    min-width: 190px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: pulseBtn 2.4s ease-in-out infinite;
+}
+
+.btn-next:active {
+    transform: scale(0.94);
+    box-shadow: 0 5px 14px rgba(255, 155, 184, 0.35), 0 2px 6px rgba(183, 156, 255, 0.25);
+}
+
+@keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3); }
+    50% { box-shadow: 0 10px 34px rgba(255, 155, 184, 0.75), 0 4px 16px rgba(183, 156, 255, 0.5); }
+}
+
+/* ================= ЭКРАН 2 ================= */
+.screen-2 {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 24px 16px 90px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.screen-2.active { display: flex; }
+
+.letter { width: 100%; max-width: 380px; margin: auto; }
+
+.letter-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.78), rgba(255,255,255,0.5));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255,255,255,0.85);
+    border-radius: 30px;
+    padding: 26px 20px 28px;
+    box-shadow:
+        0 24px 50px rgba(190, 160, 200, 0.28),
+        0 4px 12px rgba(190, 160, 200, 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    animation: floatIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter.fly-away {
+    animation: letterAway 0.6s cubic-bezier(0.5, -0.2, 0.7, 1) forwards;
+}
+
+@keyframes letterAway {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-60vh) scale(0.85) rotate(-4deg); }
+}
+
+/* ================= КОЛЛАЖ ================= */
+.collage {
+    position: relative;
+    height: 230px;
+    margin: 0 auto 18px;
+    max-width: 320px;
+}
+
+.photo {
+    position: absolute;
+    width: 56%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 6px solid #fff;
+    box-shadow: 0 14px 30px rgba(140, 110, 160, 0.35), 0 4px 10px rgba(140, 110, 160, 0.2);
+    background: #fff;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+
+.photo-1 { top: 0; left: 2%; transform: rotate(-7deg); z-index: 1; }
+.photo-2 { top: 14px; left: 22%; transform: rotate(2deg); z-index: 2; }
+.photo-3 { top: 4px; right: 2%; transform: rotate(8deg); z-index: 3; }
+
+.collage:hover .photo-1 { transform: rotate(-10deg) translateY(-4px); }
+.collage:hover .photo-2 { transform: rotate(0deg) translateY(-6px) scale(1.03); }
+.collage:hover .photo-3 { transform: rotate(11deg) translateY(-4px); }
+
+/* ================= ТЕКСТ ================= */
+.letter-text {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #6b4f7a;
+    text-align: left;
+    padding: 0 4px;
+}
+
+.letter-text p { margin-bottom: 12px; }
+
+.letter-sign {
+    text-align: right;
+    font-weight: 700;
+    font-size: 24px;
+    margin-top: 16px;
+    margin-bottom: 22px;
+    color: #a86fa8;
+}
+
+/* ================= ФУТЕР ================= */
+.letter-footer { text-align: center; margin-top: 10px; }
+
+.question {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    color: #7a5f8a;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
+}
+
+.answers { display: flex; justify-content: center; gap: 12px; }
+
+.btn-answer {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
+    border: none;
+    border-radius: 50px;
+    padding: 13px 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255, 155, 184, 0.4);
+    transition: transform 0.2s ease;
+}
+
+.btn-answer:active { transform: scale(0.94); }
+
+.btn-answer-alt { background: linear-gradient(135deg, #b79cff 0%, #ff9bb8 100%); }
+
+/* ================= ЛАЙТБОКС ================= */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(40, 25, 55, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.open { opacity: 1; visibility: visible; }
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.85);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    object-fit: contain;
+    background: #fff;
+}
+
+.lightbox.open .lightbox-img { transform: scale(1); }
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #6b4f7a;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4px;
+    z-index: 10000;
+}
+
+.lightbox-close:active { transform: scale(0.92); }
+
+.screen-2.no-scroll { overflow: hidden; }
+
+/* ================= ЭКРАН 3 — КНИГА ================= */
+.screen-3 {
+    flex-direction: column;
+    padding: 20px 10px 30px;
+}
+
+.screen-3.active { display: flex; }
+
+.book-stage {
+    width: 100%;
+    max-width: 740px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Обложка */
+.cover {
+    width: 100%;
+    max-width: 360px;
+    height: 460px;
+    background: linear-gradient(145deg, #ffe3ef 0%, #f3e2ff 60%, #e6ecff 100%);
+    border-radius: 18px;
+    box-shadow:
+        0 18px 40px rgba(150, 120, 170, 0.28),
+        0 4px 12px rgba(150, 120, 170, 0.18),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.5, -0.2, 0.7, 1);
+    transform-origin: left center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover.hidden {
+    opacity: 0;
+    transform: translateY(-40vh) scale(0.85) rotate(-6deg);
+    pointer-events: none;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.cover-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border: 2px dashed rgba(180, 140, 200, 0.4);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.cover-title {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 46px;
+    color: #6b4f7a;
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
+}
+
+.cover-sub {
+    font-size: 13px;
+    color: #a88fb8;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+}
+
+/* Разворот */
+.book {
+    width: 100%;
+    max-width: 740px;
+    height: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    perspective: 1500px;
+    position: relative;
+}
+
+.book.hidden { display: none; }
+
+.book-spread {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+}
+
+/* Страница */
+.book-page {
+    flex: 1;
+    max-width: 360px;
+    min-width: 0;
+    height: 100%;
+    background: linear-gradient(145deg, #ffffff 0%, #fff5f9 60%, #f3f0ff 100%);
+    box-shadow:
+        0 18px 40px rgba(150, 120, 170, 0.25),
+        0 4px 12px rgba(150, 120, 170, 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    position: relative;
+}
+
+.book-page.left {
+    border-radius: 18px 0 0 18px;
+    border-right: 1px solid rgba(160, 130, 180, 0.18);
+}
+
+.book-page.right {
+    border-radius: 0 18px 18px 0;
+    border-left: 1px solid rgba(160, 130, 180, 0.18);
+}
+
+.book-spread.solo-spread {
+    justify-content: center;
+}
+
+.book-page.solo {
+    max-width: 360px;
+    border-radius: 18px;
+    border: none;
+}
+
+.book-page.solo.final-page {
+    background: linear-gradient(145deg, #ffe3ef 0%, #f3e2ff 60%, #e6ecff 100%);
+    border-radius: 18px;
+    padding: 24px;
+    border: 2px dashed rgba(180, 140, 200, 0.4);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Внутренний контейнер */
+.page-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Фото */
+.page-photos {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-photo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 24px rgba(140, 110, 160, 0.35), 0 3px 8px rgba(140, 110, 160, 0.2);
+    background: #fff;
+}
+
+/* Текст */
+.page-lyric {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    line-height: 1.2;
+    color: #6b4f7a;
+    text-align: center;
+    padding: 4px 6px;
+    text-shadow: 0 1px 6px rgba(255, 182, 210, 0.4);
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.pos-top-left,
+.pos-top-right,
+.pos-top-center { order: -1; }
+
+.pos-bottom-left,
+.pos-bottom-right,
+.pos-bottom-center { order: 2; }
+
+.pos-center { order: 1; }
+
+.pos-top-left,
+.pos-bottom-left {
+    align-self: flex-start;
+    text-align: left;
+    transform: rotate(-1.5deg);
+}
+
+.pos-top-right,
+.pos-bottom-right {
+    align-self: flex-end;
+    text-align: right;
+    transform: rotate(1.5deg);
+}
+
+.pos-top-center,
+.pos-bottom-center,
+.pos-center {
+    align-self: center;
+    text-align: center;
+}
+
+.page-lyric-final {
+    font-size: 42px;
+    font-weight: 700;
+    color: #6b4f7a;
+    line-height: 1.15;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
+    position: relative;
+    z-index: 2;
+}
+
+/* Большое сердце на финале книги */
+.final-heart-book {
+    position: relative;
+    z-index: 2;
+    font-size: 86px;
+    color: #ff8fb0;
+    line-height: 1;
+    text-shadow: 0 8px 30px rgba(255, 143, 176, 0.55);
+    animation: bigHeart 3s ease-in-out infinite;
+    margin-bottom: 6px;
+}
+
+@keyframes bigHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.final-sub-book {
+    position: relative;
+    z-index: 2;
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    color: #a86fa8;
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* Кнопка "спасибо" */
+.btn-thanks {
+    position: relative;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 38px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 20px;
+    animation: pulseBtn 2.4s ease-in-out infinite;
+}
+
+.btn-thanks:active {
+    transform: scale(0.94);
+}
+
+/* ================= ЭКРАН 4 — ФИНАЛ ================= */
+.screen-4 {
+    padding: 20px;
+}
+
+.final-card {
+    width: 100%;
+    max-width: 360px;
+    min-height: 460px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.8), rgba(255,255,255,0.55));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 2px dashed rgba(180, 140, 200, 0.4);
+    box-shadow:
+        0 24px 60px rgba(190, 160, 220, 0.35),
+        0 4px 14px rgba(190, 160, 220, 0.2),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 24px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    animation: finalPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes finalPop {
+    from { opacity: 0; transform: scale(0.85) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.final-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.final-heart-big {
+    position: relative;
+    z-index: 2;
+    font-size: 110px;
+    color: #ff8fb0;
+    line-height: 1;
+    text-shadow: 0 10px 36px rgba(255, 143, 176, 0.6);
+    animation: bigHeart 2.8s ease-in-out infinite;
+    margin-bottom: 14px;
+}
+
+.final-title {
+    position: relative;
+    z-index: 2;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1.1;
+    color: #6b4f7a;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
+}
+
+.final-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    line-height: 1.3;
+    color: #a86fa8;
+    text-align: center;
+}
+
+/* ================= ДЕКОР ================= */
+.decor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.decor-item {
+    position: absolute;
+    user-select: none;
+    line-height: 1;
+    will-change: transform, opacity;
+    animation: floatDecor 7s ease-in-out infinite;
+}
+
+.decor-item.heart { color: #ff9bb8; }
+.decor-item.heart-rose { color: #ffc2d4; }
+.decor-item.heart-lav { color: #c4a8ff; }
+.decor-item.star { color: #ffd88a; }
+.decor-item.sparkle { color: #ffe9b8; }
+.decor-item.cloud { color: #e6e0ff; opacity: 0.7; }
+.decor-item.dot { color: #ffb8cf; }
+
+@keyframes floatDecor {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: var(--o, 0.8);
+    }
+    50% {
+        transform: translateY(-16px) rotate(10deg) scale(1.12);
+        opacity: calc(var(--o, 0.8) + 0.15);
+    }
+}
+
+/* ===== Взрыв сердечек ===== */
+.heart-burst {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    font-size: 26px;
+    pointer-events: none;
+    z-index: 100000;
+    animation: burstFly 1.1s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes burstFly {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s, 1.4)) rotate(var(--rot, 90deg));
+        opacity: 0;
+    }
+}
+
+/* Точки */
+.book-dots {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.dot-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(160, 130, 180, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dot-indicator.active {
+    background: linear-gradient(135deg, #ff9bb8, #b79cff);
+    width: 20px;
+    border-radius: 4px;
+}
+
+@media (max-height: 720px) {
+    .book, .cover, .final-card { min-height: 420px; height: 420px; }
+    .page-lyric { font-size: 24px; }
+    .page-lyric-final { font-size: 34px; }
+    .final-heart-book { font-size: 70px; }
+    .final-heart-big { font-size: 86px; }
+    .final-title { font-size: 34px; }
+    .final-text { font-size: 22px; }
+    .cover-title { font-size: 40px; }
+}
+
+@media (max-width: 600px) {
+    .book { height: 440px; }
+    .book-page { padding: 10px; }
+    .page-lyric { font-size: 22px; }
+    .page-photo { border-width: 3px; border-radius: 8px; }
+    .page-lyric-final { font-size: 30px; }
+    .final-heart-book { font-size: 64px; }
+    .final-heart-big { font-size: 80px; }
+    .final-title { font-size: 32px; }
+    .final-text { font-size: 21px; }
+}
+
+@media (max-width: 340px) {
+    .letter-text { font-size: 20px; }
+    .question { font-size: 26px; }
+    .btn-answer { padding: 12px 24px; font-size: 14px; }
+    .page-lyric { font-size: 20px; }
+}
