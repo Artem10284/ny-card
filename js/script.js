@@ -206,7 +206,7 @@ const bookPagesData = [
     { lyric: "И в моём сердце<br>круглый год<br>вечная зима", photo: "img/3.png", pos: "pos-center" },
     { lyric: "Я просыпаюсь,<br>засыпаю,<br>чтоб увидеть тебя", photo: "img/13.jpg", pos: "pos-bottom-center" },
     { lyric: "Много открытых ран,<br>между нами война", photo: "img/8.png", pos: "pos-top-left" },
-    { lyric: "И с каждым разом<br>всё сильнее<br>кругом голова", photo: "img/11.jpg", pos: "pos-bottom-right" },
+    { lyric: "И с каждым разом<br>всё сильнее<br>кругом голова", photo: "img/20.jpg", pos: "pos-bottom-right" },
     { lyric: "Я чувствую,<br>как ты стреляешь<br>в меня из АК", photo: "img/15.jpg", pos: "pos-top-right" },
     { lyric: "И я, засыпая,<br>снова вижу,<br>где я", photo: "img/16.jpg", pos: "pos-bottom-left" },
     { lyric: "где я целую тебя", photo: null, final: true, solo: true, pos: "pos-center" }
