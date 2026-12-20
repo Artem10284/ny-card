@@ -57,7 +57,7 @@ html, body {
 .music-btn {
     position: fixed;
     right: 10px;
-    top: 10px; /* подняли наверх, чтобы не перекрывать книгу снизу */
+    top: 10px;
     z-index: 50000;
     display: flex;
     align-items: center;
@@ -88,9 +88,7 @@ html, body {
 
 .music-icon { font-size: 15px; line-height: 1; display: inline-block; }
 
-.music-btn.playing .music-icon {
-    animation: spinNote 1.6s linear infinite;
-}
+.music-btn.playing .music-icon { animation: spinNote 1.6s linear infinite; }
 
 .music-btn.playing {
     background: linear-gradient(135deg, rgba(183, 156, 255, 0.95), rgba(255, 155, 184, 0.95));
@@ -121,9 +119,7 @@ html, body {
     will-change: transform;
 }
 
-.card.fly-away {
-    animation: flyAway 0.55s cubic-bezier(0.5, -0.2, 0.7, 1) forwards;
-}
+.card.fly-away { animation: flyAway 0.55s cubic-bezier(0.5, -0.2, 0.7, 1) forwards; }
 
 @keyframes flyAway {
     0% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
@@ -165,9 +161,7 @@ html, body {
     animation: pulseBtn 2.4s ease-in-out infinite;
 }
 
-.btn-next:active {
-    transform: scale(0.94);
-}
+.btn-next:active { transform: scale(0.94); }
 
 @keyframes pulseBtn {
     0%, 100% { box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3); }
@@ -205,39 +199,42 @@ html, body {
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.letter.fly-away {
-    animation: letterAway 0.6s cubic-bezier(0.5, -0.2, 0.7, 1) forwards;
-}
+.letter.fly-away { animation: letterAway 0.6s cubic-bezier(0.5, -0.2, 0.7, 1) forwards; }
 
 @keyframes letterAway {
     0% { opacity: 1; transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(-60vh) scale(0.85) rotate(-4deg); }
 }
 
-/* ================= КОЛЛАЖ ================= */
+/* ================= КОЛЛАЖ (в потоке, не перекрывает текст) ================= */
 .collage {
     position: relative;
-    height: 220px;
-    margin: 0 auto 16px;
-    max-width: 320px;
+    width: 100%;
+    height: 190px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .photo {
     position: absolute;
-    width: 56%;
+    width: 44%;
+    max-width: 150px;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 14px;
-    border: 6px solid #fff;
-    box-shadow: 0 14px 30px rgba(140, 110, 160, 0.35), 0 4px 10px rgba(140, 110, 160, 0.2);
+    border-radius: 12px;
+    border: 4px solid #fff;
+    box-shadow: 0 12px 26px rgba(140, 110, 160, 0.35), 0 3px 8px rgba(140, 110, 160, 0.2);
     background: #fff;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
 }
 
-.photo-1 { top: 0; left: 2%; transform: rotate(-7deg); z-index: 1; }
-.photo-2 { top: 14px; left: 22%; transform: rotate(2deg); z-index: 2; }
-.photo-3 { top: 4px; right: 2%; transform: rotate(8deg); z-index: 3; }
+.photo-1 { left: 4%;  top: 12%; transform: rotate(-7deg); z-index: 1; }
+.photo-2 { left: 28%; top: 2%;  transform: rotate(2deg);  z-index: 2; }
+.photo-3 { right: 4%; top: 10%; transform: rotate(8deg);  z-index: 3; }
 
 /* ================= ТЕКСТ ================= */
 .letter-text {
@@ -247,6 +244,8 @@ html, body {
     color: #6b4f7a;
     text-align: left;
     padding: 0 4px;
+    position: relative;
+    z-index: 5;
 }
 
 .letter-text p { margin-bottom: 10px; }
@@ -366,7 +365,6 @@ html, body {
     margin: auto;
 }
 
-/* Обложка — адаптивная высота */
 .cover {
     width: 100%;
     max-width: 360px;
@@ -430,7 +428,6 @@ html, body {
     text-transform: lowercase;
 }
 
-/* Разворот — адаптивная высота */
 .book {
     width: 100%;
     max-width: 740px;
@@ -454,7 +451,6 @@ html, body {
     gap: 0;
 }
 
-/* Страница */
 .book-page {
     flex: 1;
     max-width: 360px;
@@ -484,9 +480,7 @@ html, body {
     border-left: 1px solid rgba(160, 130, 180, 0.18);
 }
 
-.book-spread.solo-spread {
-    justify-content: center;
-}
+.book-spread.solo-spread { justify-content: center; }
 
 .book-page.solo {
     max-width: 360px;
@@ -505,7 +499,6 @@ html, body {
     flex-direction: column;
 }
 
-/* Внутренний контейнер */
 .page-inner {
     width: 100%;
     height: 100%;
@@ -519,7 +512,6 @@ html, body {
     z-index: 2;
 }
 
-/* Фото — вписывается, не вылезает */
 .page-photos {
     flex: 1;
     min-height: 0;
@@ -543,7 +535,6 @@ html, body {
     display: block;
 }
 
-/* Текст */
 .page-lyric {
     font-family: 'Caveat', cursive;
     font-size: clamp(20px, 5.5vw, 26px);
@@ -598,7 +589,6 @@ html, body {
     z-index: 2;
 }
 
-/* Большое сердце на финале книги */
 .final-heart-book {
     position: relative;
     z-index: 2;
@@ -625,7 +615,6 @@ html, body {
     text-align: center;
 }
 
-/* Кнопка "спасибо" */
 .btn-thanks {
     position: relative;
     z-index: 2;
@@ -646,10 +635,8 @@ html, body {
 
 .btn-thanks:active { transform: scale(0.94); }
 
-/* ================= ЭКРАН 4 — ФИНАЛ ================= */
-.screen-4 {
-    padding: 12px;
-}
+/* ================= ЭКРАН 4 ================= */
+.screen-4 { padding: 12px; }
 
 .final-card {
     width: 100%;
@@ -757,7 +744,6 @@ html, body {
     }
 }
 
-/* Взрыв сердечек */
 .heart-burst {
     position: fixed;
     left: 50%;
@@ -770,17 +756,10 @@ html, body {
 }
 
 @keyframes burstFly {
-    0% {
-        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s, 1.4)) rotate(var(--rot, 90deg));
-        opacity: 0;
-    }
+    0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s, 1.4)) rotate(var(--rot, 90deg)); opacity: 0; }
 }
 
-/* Точки */
 .book-dots {
     display: flex;
     gap: 6px;
@@ -820,7 +799,8 @@ html, body {
     .book-page { padding: 8px; }
     .page-photo { border-width: 3px; border-radius: 8px; }
     .letter-card { padding: 18px 14px 20px; }
-    .collage { height: 200px; }
+    .collage { height: 170px; }
+    .photo { border-width: 3px; border-radius: 10px; }
 }
 
 @media (max-width: 360px) {
@@ -829,4 +809,5 @@ html, body {
     .btn-answer { padding: 11px 22px; font-size: 13px; }
     .page-lyric { font-size: 18px; }
     .music-btn { font-size: 10.5px; padding: 7px 12px; }
+    .collage { height: 155px; }
 }
