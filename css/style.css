@@ -29,10 +29,11 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 12px;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.55s ease, visibility 0.55s ease;
+    overflow: hidden;
 }
 
 .screen.active {
@@ -55,43 +56,37 @@ html, body {
 /* ================= КНОПКА МУЗЫКИ ================= */
 .music-btn {
     position: fixed;
-    right: 14px;
-    bottom: 18px;
+    right: 10px;
+    top: 10px; /* подняли наверх, чтобы не перекрывать книгу снизу */
     z-index: 50000;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
+    gap: 6px;
+    padding: 8px 14px;
     border-radius: 50px;
     border: 1.5px solid rgba(255, 255, 255, 0.9);
     background: linear-gradient(135deg, rgba(255, 155, 184, 0.95), rgba(183, 156, 255, 0.95));
     color: #fff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(255, 155, 184, 0.45), 0 3px 8px rgba(183, 156, 255, 0.3);
+    box-shadow: 0 6px 18px rgba(255, 155, 184, 0.4), 0 2px 6px rgba(183, 156, 255, 0.25);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+    transition: transform 0.2s ease, opacity 0.3s ease;
     opacity: 1;
 }
 
-.music-btn:active {
-    transform: scale(0.93);
-}
+.music-btn:active { transform: scale(0.93); }
 
 .music-btn.hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(20px);
+    transform: translateY(-10px);
 }
 
-.music-icon {
-    font-size: 18px;
-    line-height: 1;
-    display: inline-block;
-}
+.music-icon { font-size: 15px; line-height: 1; display: inline-block; }
 
 .music-btn.playing .music-icon {
     animation: spinNote 1.6s linear infinite;
@@ -110,8 +105,8 @@ html, body {
 .card {
     width: 100%;
     max-width: 360px;
-    padding: 38px 26px 34px;
-    border-radius: 30px;
+    padding: 36px 24px 32px;
+    border-radius: 28px;
     background: linear-gradient(160deg, rgba(255,255,255,0.78), rgba(255,255,255,0.48));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -138,32 +133,32 @@ html, body {
 .title {
     font-family: 'Caveat', cursive;
     font-weight: 700;
-    font-size: clamp(44px, 14vw, 58px);
+    font-size: clamp(40px, 12vw, 54px);
     line-height: 1.05;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     color: #6b4f7a;
     text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
 }
 
 .subtitle {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #9a86a8;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
     letter-spacing: 0.2px;
     line-height: 1.4;
 }
 
 .btn-next {
     font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
     border: none;
     border-radius: 50px;
-    padding: 16px 46px;
-    min-width: 190px;
+    padding: 14px 42px;
+    min-width: 180px;
     cursor: pointer;
     box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -172,7 +167,6 @@ html, body {
 
 .btn-next:active {
     transform: scale(0.94);
-    box-shadow: 0 5px 14px rgba(255, 155, 184, 0.35), 0 2px 6px rgba(183, 156, 255, 0.25);
 }
 
 @keyframes pulseBtn {
@@ -184,7 +178,7 @@ html, body {
 .screen-2 {
     overflow-y: auto;
     align-items: flex-start;
-    padding: 24px 16px 90px;
+    padding: 16px 12px 70px;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -197,8 +191,8 @@ html, body {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1.5px solid rgba(255,255,255,0.85);
-    border-radius: 30px;
-    padding: 26px 20px 28px;
+    border-radius: 26px;
+    padding: 22px 16px 24px;
     box-shadow:
         0 24px 50px rgba(190, 160, 200, 0.28),
         0 4px 12px rgba(190, 160, 200, 0.15),
@@ -223,8 +217,8 @@ html, body {
 /* ================= КОЛЛАЖ ================= */
 .collage {
     position: relative;
-    height: 230px;
-    margin: 0 auto 18px;
+    height: 220px;
+    margin: 0 auto 16px;
     max-width: 320px;
 }
 
@@ -245,39 +239,35 @@ html, body {
 .photo-2 { top: 14px; left: 22%; transform: rotate(2deg); z-index: 2; }
 .photo-3 { top: 4px; right: 2%; transform: rotate(8deg); z-index: 3; }
 
-.collage:hover .photo-1 { transform: rotate(-10deg) translateY(-4px); }
-.collage:hover .photo-2 { transform: rotate(0deg) translateY(-6px) scale(1.03); }
-.collage:hover .photo-3 { transform: rotate(11deg) translateY(-4px); }
-
 /* ================= ТЕКСТ ================= */
 .letter-text {
     font-family: 'Caveat', cursive;
-    font-size: 22px;
+    font-size: 21px;
     line-height: 1.35;
     color: #6b4f7a;
     text-align: left;
     padding: 0 4px;
 }
 
-.letter-text p { margin-bottom: 12px; }
+.letter-text p { margin-bottom: 10px; }
 
 .letter-sign {
     text-align: right;
     font-weight: 700;
-    font-size: 24px;
-    margin-top: 16px;
-    margin-bottom: 22px;
+    font-size: 23px;
+    margin-top: 14px;
+    margin-bottom: 20px;
     color: #a86fa8;
 }
 
 /* ================= ФУТЕР ================= */
-.letter-footer { text-align: center; margin-top: 10px; }
+.letter-footer { text-align: center; margin-top: 8px; }
 
 .question {
     font-family: 'Caveat', cursive;
-    font-size: 30px;
+    font-size: 28px;
     color: #7a5f8a;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
 }
 
@@ -285,13 +275,13 @@ html, body {
 
 .btn-answer {
     font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
     border: none;
     border-radius: 50px;
-    padding: 13px 30px;
+    padding: 12px 28px;
     cursor: pointer;
     box-shadow: 0 8px 22px rgba(255, 155, 184, 0.4);
     transition: transform 0.2s ease;
@@ -305,14 +295,14 @@ html, body {
 .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 99999;
     background: rgba(40, 25, 55, 0.85);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -335,15 +325,15 @@ html, body {
 
 .lightbox-close {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 44px;
-    height: 44px;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: none;
     background: rgba(255, 255, 255, 0.9);
     color: #6b4f7a;
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
@@ -351,17 +341,17 @@ html, body {
     align-items: center;
     justify-content: center;
     padding-bottom: 4px;
-    z-index: 10000;
+    z-index: 100000;
 }
-
-.lightbox-close:active { transform: scale(0.92); }
 
 .screen-2.no-scroll { overflow: hidden; }
 
 /* ================= ЭКРАН 3 — КНИГА ================= */
 .screen-3 {
     flex-direction: column;
-    padding: 20px 10px 30px;
+    padding: 8px 8px 12px;
+    justify-content: center;
+    align-items: center;
 }
 
 .screen-3.active { display: flex; }
@@ -372,14 +362,15 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
+    margin: auto;
 }
 
-/* Обложка */
+/* Обложка — адаптивная высота */
 .cover {
     width: 100%;
     max-width: 360px;
-    height: 460px;
+    height: min(460px, 72vh);
     background: linear-gradient(145deg, #ffe3ef 0%, #f3e2ff 60%, #e6ecff 100%);
     border-radius: 18px;
     box-shadow:
@@ -389,7 +380,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 20px;
     transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.5, -0.2, 0.7, 1);
     transform-origin: left center;
     cursor: pointer;
@@ -414,10 +405,10 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
     border: 2px dashed rgba(180, 140, 200, 0.4);
     border-radius: 12px;
-    padding: 20px;
+    padding: 18px;
     position: relative;
     z-index: 2;
 }
@@ -425,7 +416,7 @@ html, body {
 .cover-title {
     font-family: 'Caveat', cursive;
     font-weight: 700;
-    font-size: 46px;
+    font-size: clamp(36px, 11vw, 46px);
     color: #6b4f7a;
     text-align: center;
     line-height: 1.1;
@@ -433,17 +424,17 @@ html, body {
 }
 
 .cover-sub {
-    font-size: 13px;
+    font-size: 12px;
     color: #a88fb8;
     letter-spacing: 2px;
     text-transform: lowercase;
 }
 
-/* Разворот */
+/* Разворот — адаптивная высота */
 .book {
     width: 100%;
     max-width: 740px;
-    height: 460px;
+    height: min(460px, 72vh);
     display: flex;
     justify-content: center;
     align-items: stretch;
@@ -478,18 +469,18 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 14px;
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     position: relative;
 }
 
 .book-page.left {
-    border-radius: 18px 0 0 18px;
+    border-radius: 16px 0 0 16px;
     border-right: 1px solid rgba(160, 130, 180, 0.18);
 }
 
 .book-page.right {
-    border-radius: 0 18px 18px 0;
+    border-radius: 0 16px 16px 0;
     border-left: 1px solid rgba(160, 130, 180, 0.18);
 }
 
@@ -499,14 +490,14 @@ html, body {
 
 .book-page.solo {
     max-width: 360px;
-    border-radius: 18px;
+    border-radius: 16px;
     border: none;
 }
 
 .book-page.solo.final-page {
     background: linear-gradient(145deg, #ffe3ef 0%, #f3e2ff 60%, #e6ecff 100%);
-    border-radius: 18px;
-    padding: 24px;
+    border-radius: 16px;
+    padding: 18px;
     border: 2px dashed rgba(180, 140, 200, 0.4);
     align-items: center;
     justify-content: center;
@@ -522,13 +513,13 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    gap: 10px;
+    padding: 6px;
+    gap: 8px;
     position: relative;
     z-index: 2;
 }
 
-/* Фото */
+/* Фото — вписывается, не вылезает */
 .page-photos {
     flex: 1;
     min-height: 0;
@@ -536,22 +527,26 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
 .page-photo {
     max-width: 100%;
     max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    border-radius: 12px;
-    border: 5px solid #fff;
+    border-radius: 10px;
+    border: 4px solid #fff;
     box-shadow: 0 10px 24px rgba(140, 110, 160, 0.35), 0 3px 8px rgba(140, 110, 160, 0.2);
     background: #fff;
+    display: block;
 }
 
 /* Текст */
 .page-lyric {
     font-family: 'Caveat', cursive;
-    font-size: 28px;
+    font-size: clamp(20px, 5.5vw, 26px);
     line-height: 1.2;
     color: #6b4f7a;
     text-align: center;
@@ -593,7 +588,7 @@ html, body {
 }
 
 .page-lyric-final {
-    font-size: 42px;
+    font-size: clamp(28px, 8vw, 38px);
     font-weight: 700;
     color: #6b4f7a;
     line-height: 1.15;
@@ -607,12 +602,12 @@ html, body {
 .final-heart-book {
     position: relative;
     z-index: 2;
-    font-size: 86px;
+    font-size: clamp(56px, 16vw, 80px);
     color: #ff8fb0;
     line-height: 1;
     text-shadow: 0 8px 30px rgba(255, 143, 176, 0.55);
     animation: bigHeart 3s ease-in-out infinite;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 @keyframes bigHeart {
@@ -624,9 +619,9 @@ html, body {
     position: relative;
     z-index: 2;
     font-family: 'Caveat', cursive;
-    font-size: 26px;
+    font-size: clamp(20px, 5.5vw, 24px);
     color: #a86fa8;
-    margin-top: 4px;
+    margin-top: 2px;
     text-align: center;
 }
 
@@ -635,34 +630,32 @@ html, body {
     position: relative;
     z-index: 2;
     font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(135deg, #ff9bb8 0%, #b79cff 100%);
     border: none;
     border-radius: 50px;
-    padding: 14px 38px;
+    padding: 12px 32px;
     cursor: pointer;
     box-shadow: 0 10px 26px rgba(255, 155, 184, 0.45), 0 4px 10px rgba(183, 156, 255, 0.3);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    margin-top: 20px;
+    transition: transform 0.2s ease;
+    margin-top: 14px;
     animation: pulseBtn 2.4s ease-in-out infinite;
 }
 
-.btn-thanks:active {
-    transform: scale(0.94);
-}
+.btn-thanks:active { transform: scale(0.94); }
 
 /* ================= ЭКРАН 4 — ФИНАЛ ================= */
 .screen-4 {
-    padding: 20px;
+    padding: 12px;
 }
 
 .final-card {
     width: 100%;
     max-width: 360px;
-    min-height: 460px;
-    border-radius: 24px;
+    height: min(460px, 72vh);
+    border-radius: 22px;
     background: linear-gradient(160deg, rgba(255,255,255,0.8), rgba(255,255,255,0.55));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -675,7 +668,7 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 36px 24px;
+    padding: 28px 20px;
     position: relative;
     overflow: hidden;
     text-align: center;
@@ -698,12 +691,12 @@ html, body {
 .final-heart-big {
     position: relative;
     z-index: 2;
-    font-size: 110px;
+    font-size: clamp(70px, 20vw, 100px);
     color: #ff8fb0;
     line-height: 1;
     text-shadow: 0 10px 36px rgba(255, 143, 176, 0.6);
     animation: bigHeart 2.8s ease-in-out infinite;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .final-title {
@@ -711,10 +704,10 @@ html, body {
     z-index: 2;
     font-family: 'Caveat', cursive;
     font-weight: 700;
-    font-size: 42px;
+    font-size: clamp(28px, 8vw, 38px);
     line-height: 1.1;
     color: #6b4f7a;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     text-shadow: 0 2px 10px rgba(255, 182, 210, 0.45);
 }
 
@@ -722,7 +715,7 @@ html, body {
     position: relative;
     z-index: 2;
     font-family: 'Caveat', cursive;
-    font-size: 26px;
+    font-size: clamp(20px, 5.5vw, 24px);
     line-height: 1.3;
     color: #a86fa8;
     text-align: center;
@@ -764,12 +757,12 @@ html, body {
     }
 }
 
-/* ===== Взрыв сердечек ===== */
+/* Взрыв сердечек */
 .heart-burst {
     position: fixed;
     left: 50%;
     top: 50%;
-    font-size: 26px;
+    font-size: 24px;
     pointer-events: none;
     z-index: 100000;
     animation: burstFly 1.1s ease-out forwards;
@@ -790,14 +783,14 @@ html, body {
 /* Точки */
 .book-dots {
     display: flex;
-    gap: 7px;
+    gap: 6px;
     flex-wrap: wrap;
     justify-content: center;
 }
 
 .dot-indicator {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: rgba(160, 130, 180, 0.3);
     transition: all 0.3s ease;
@@ -806,36 +799,34 @@ html, body {
 
 .dot-indicator.active {
     background: linear-gradient(135deg, #ff9bb8, #b79cff);
-    width: 20px;
+    width: 18px;
     border-radius: 4px;
 }
 
-@media (max-height: 720px) {
-    .book, .cover, .final-card { min-height: 420px; height: 420px; }
-    .page-lyric { font-size: 24px; }
-    .page-lyric-final { font-size: 34px; }
-    .final-heart-book { font-size: 70px; }
-    .final-heart-big { font-size: 86px; }
-    .final-title { font-size: 34px; }
-    .final-text { font-size: 22px; }
-    .cover-title { font-size: 40px; }
+/* ================= АДАПТИВ ================= */
+@media (max-height: 700px) {
+    .book, .cover, .final-card { height: min(380px, 68vh); }
+    .page-lyric { font-size: 20px; }
+    .page-lyric-final { font-size: 28px; }
+    .final-heart-book { font-size: 56px; }
+    .final-heart-big { font-size: 72px; }
+    .final-title { font-size: 30px; }
+    .final-text { font-size: 20px; }
+    .cover-title { font-size: 36px; }
+    .btn-thanks { padding: 10px 28px; font-size: 13px; }
 }
 
 @media (max-width: 600px) {
-    .book { height: 440px; }
-    .book-page { padding: 10px; }
-    .page-lyric { font-size: 22px; }
+    .book-page { padding: 8px; }
     .page-photo { border-width: 3px; border-radius: 8px; }
-    .page-lyric-final { font-size: 30px; }
-    .final-heart-book { font-size: 64px; }
-    .final-heart-big { font-size: 80px; }
-    .final-title { font-size: 32px; }
-    .final-text { font-size: 21px; }
+    .letter-card { padding: 18px 14px 20px; }
+    .collage { height: 200px; }
 }
 
-@media (max-width: 340px) {
-    .letter-text { font-size: 20px; }
-    .question { font-size: 26px; }
-    .btn-answer { padding: 12px 24px; font-size: 14px; }
-    .page-lyric { font-size: 20px; }
+@media (max-width: 360px) {
+    .letter-text { font-size: 19px; }
+    .question { font-size: 24px; }
+    .btn-answer { padding: 11px 22px; font-size: 13px; }
+    .page-lyric { font-size: 18px; }
+    .music-btn { font-size: 10.5px; padding: 7px 12px; }
 }
