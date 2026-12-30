@@ -211,6 +211,17 @@ const bookPagesData = [
     { lyric: "где я целую тебя", photo: null, final: true, solo: true, pos: "pos-center" }
 ];
 
+// ===== ПРЕДЗАГРУЗКА ВСЕХ КАРТИНОК КНИГИ =====
+// Создаём скрытые img для всех фото книги, чтобы браузер скачал их сразу
+(function preloadBookPhotos() {
+    bookPagesData.forEach((page) => {
+        if (page.photo) {
+            const img = new Image();
+            img.src = page.photo;
+        }
+    });
+})();
+
 const coverEl = document.getElementById('cover');
 const bookEl = document.getElementById('book');
 const dotsContainer = document.getElementById('book-dots');
@@ -331,7 +342,6 @@ function createPageElement(pageData, side) {
             const img = document.createElement('img');
             img.src = pageData.photo;
             img.className = 'page-photo';
-            img.loading = 'lazy'; // ленивая загрузка
             img.onerror = () => { img.style.display = 'none'; };
             photos.appendChild(img);
             inner.appendChild(photos);
