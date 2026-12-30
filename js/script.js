@@ -188,7 +188,6 @@ if (musicBtn && audio) {
     });
 }
 
-// Скрываем кнопку на 1 экране (там и так чисто)
 function toggleMusicBtnVisibility(show) {
     if (!musicBtn) return;
     if (show) musicBtn.classList.remove('hidden');
@@ -199,13 +198,13 @@ toggleMusicBtnVisibility(false);
 // ================= КНИГА =================
 
 const bookPagesData = [
-    { lyric: "И я целую тебя", photo: "img/1.png", pos: "pos-top-center" },
+    { lyric: "И я целую тебя", photo: "img/1.jpg", pos: "pos-top-center" },
     { lyric: "дым от сигарет,<br>я твой — ты моя", photo: "img/11.jpg", pos: "pos-bottom-right" },
-    { lyric: "В моём сердце<br>так темно", photo: "img/2.png", pos: "pos-top-right" },
+    { lyric: "В моём сердце<br>так темно", photo: "img/2.jpg", pos: "pos-top-right" },
     { lyric: "я схожу с ума", photo: "img/12.jpg", pos: "pos-bottom-left" },
-    { lyric: "И в моём сердце<br>круглый год<br>вечная зима", photo: "img/3.png", pos: "pos-center" },
+    { lyric: "И в моём сердце<br>круглый год<br>вечная зима", photo: "img/3.jpg", pos: "pos-center" },
     { lyric: "Я просыпаюсь,<br>засыпаю,<br>чтоб увидеть тебя", photo: "img/13.jpg", pos: "pos-bottom-center" },
-    { lyric: "Много открытых ран,<br>между нами война", photo: "img/8.png", pos: "pos-top-left" },
+    { lyric: "Много открытых ран,<br>между нами война", photo: "img/8.jpg", pos: "pos-top-left" },
     { lyric: "И с каждым разом<br>всё сильнее<br>кругом голова", photo: "img/20.jpg", pos: "pos-bottom-right" },
     { lyric: "Я чувствую,<br>как ты стреляешь<br>в меня из АК", photo: "img/15.jpg", pos: "pos-top-right" },
     { lyric: "И я, засыпая,<br>снова вижу,<br>где я", photo: "img/16.jpg", pos: "pos-bottom-left" },
@@ -332,6 +331,7 @@ function createPageElement(pageData, side) {
             const img = document.createElement('img');
             img.src = pageData.photo;
             img.className = 'page-photo';
+            img.loading = 'lazy'; // ленивая загрузка
             img.onerror = () => { img.style.display = 'none'; };
             photos.appendChild(img);
             inner.appendChild(photos);
@@ -534,16 +534,13 @@ if (coverEl) {
 function goToBook() {
     if (letterCard) letterCard.classList.add('fly-away');
 
-    // Показываем кнопку музыки
     toggleMusicBtnVisibility(true);
 
-    // Если музыка ещё не была включена — пробуем включить (жест пользователя)
     if (audio && audio.paused && !musicStarted) {
         audio.play().then(() => {
             musicStarted = true;
             updateMusicBtn();
         }).catch(() => {
-            // Если автоплей запрещён — пусть жмёт кнопку
             updateMusicBtn();
         });
     }
